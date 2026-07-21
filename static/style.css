@@ -1,0 +1,575 @@
+/* =========================================================================
+   style.css
+   "Ink & Parchment" theme for the Sudoku game -- a warm, paper-and-brass
+   puzzle-book identity, deliberately distinct from the dark neon-glass
+   Tic-Tac-Toe theme (this one uses light paper, ink, and brass instead of
+   dark glass, gradients, and neon glow).
+
+   Palette
+   -------
+   --paper        #f2e9d3   aged cream paper
+   --paper-deep   #e7dab3   paper shadow / recessed panels
+   --ink          #23301f   deep forest-ink (near-black, slightly green)
+   --ink-soft     #4a5842   softer ink for secondary text
+   --brass        #a9793f   brass/gold, given-number & border accent
+   --brass-soft   rgba(169,121,63,.28)
+   --emerald      #2f6f5e   user-entered digits, correct/positive accent
+   --emerald-soft rgba(47,111,94,.25)
+   --rust         #a63d2a   conflicts / mistakes / danger actions
+   --rust-soft    rgba(166,61,42,.25)
+
+   Type
+   ----
+   Display: 'Fraunces'      -> title, stamp, headings (soft-serif, warm)
+   Numerals: 'Special Elite' -> grid digits (typewriter/rubber-stamp feel)
+   Body:    'Work Sans'      -> labels, buttons, UI text
+   ========================================================================= */
+
+:root {
+  --paper: #f2e9d3;
+  --paper-deep: #e7dab3;
+  --paper-line: #cdbb8c;
+
+  --ink: #23301f;
+  --ink-soft: #4a5842;
+  --ink-faint: #8a9280;
+
+  --brass: #a9793f;
+  --brass-soft: rgba(169, 121, 63, 0.28);
+  --brass-deep: #8a5f2d;
+
+  --emerald: #2f6f5e;
+  --emerald-soft: rgba(47, 111, 94, 0.22);
+
+  --rust: #a63d2a;
+  --rust-soft: rgba(166, 61, 42, 0.22);
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Work Sans', system-ui, sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  background: var(--paper);
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Paper-grain backdrop (signature decorative layer, replaces neon glow)   */
+/* ---------------------------------------------------------------------- */
+
+.paper-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(35, 48, 31, 0.045) 1px, transparent 1px),
+    radial-gradient(rgba(35, 48, 31, 0.03) 1px, transparent 1px),
+    linear-gradient(160deg, var(--paper) 0%, var(--paper-deep) 100%);
+  background-size: 3px 3px, 5px 5px, 100% 100%;
+  background-position: 0 0, 2px 2px, 0 0;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Layout shell                                                           */
+/* ---------------------------------------------------------------------- */
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 36px 20px 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel {
+  background: rgba(255, 252, 242, 0.55);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 10px 26px rgba(87, 66, 27, 0.12);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Header                                                                 */
+/* ---------------------------------------------------------------------- */
+
+.app-header {
+  text-align: center;
+  padding-top: 4px;
+}
+
+.app-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin-bottom: 4px;
+}
+
+.app-title {
+  font-family: 'Fraunces', serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 9vw, 3rem);
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.app-title__mark {
+  color: var(--brass);
+}
+
+.app-subtitle {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Control panel (difficulty segmented control)                          */
+/* ---------------------------------------------------------------------- */
+
+.control-panel {
+  padding: 16px 18px;
+}
+
+.control-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.segmented {
+  display: flex;
+  gap: 6px;
+  background: rgba(35, 48, 31, 0.06);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius-md);
+  padding: 5px;
+}
+
+.seg-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 9px 6px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.15s var(--ease);
+}
+
+.seg-btn:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.seg-btn.is-active {
+  color: var(--paper);
+  background: linear-gradient(135deg, var(--brass), var(--brass-deep));
+  box-shadow: 0 4px 14px var(--brass-soft);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Stats strip                                                            */
+/* ---------------------------------------------------------------------- */
+
+.stats-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.stat-card {
+  background: rgba(255, 252, 242, 0.55);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius-md);
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: transform 0.2s var(--ease);
+}
+
+.stat-card__label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.stat-card__value {
+  font-family: 'Special Elite', monospace;
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.stat-card.bump {
+  animation: statBump 0.4s var(--ease);
+}
+
+@keyframes statBump {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+#statMistakes.is-danger {
+  color: var(--rust);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Board                                                                  */
+/* ---------------------------------------------------------------------- */
+
+.board-stage {
+  position: relative;
+  padding: 14px;
+}
+
+.board {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  aspect-ratio: 1 / 1;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  gap: 1px;
+}
+
+.cell {
+  position: relative;
+  background: rgba(255, 252, 242, 0.92);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Special Elite', monospace;
+  font-size: clamp(1rem, 4.4vw, 1.5rem);
+  color: var(--emerald);
+  cursor: pointer;
+  transition: background 0.15s var(--ease), box-shadow 0.15s var(--ease);
+  user-select: none;
+}
+
+/* Thicker box borders every 3rd row/column, drawn via box-shadow so the
+   1px grid gap above stays intact. */
+.cell[data-col="2"], .cell[data-col="5"] { box-shadow: 2px 0 0 var(--ink); }
+.cell[data-row="2"], .cell[data-row="5"] { box-shadow: 0 2px 0 var(--ink); }
+.cell[data-col="2"][data-row="2"], .cell[data-col="5"][data-row="2"],
+.cell[data-col="2"][data-row="5"], .cell[data-col="5"][data-row="5"] {
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.cell--given {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.cell--user {
+  color: var(--emerald);
+}
+
+.cell--conflict {
+  color: var(--rust);
+  background: rgba(166, 61, 42, 0.14);
+  animation: conflictShake 0.35s var(--ease);
+}
+
+@keyframes conflictShake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-3px); }
+  75%      { transform: translateX(3px); }
+}
+
+.cell--peer {
+  background: rgba(169, 121, 63, 0.12);
+}
+
+.cell--same-value {
+  background: rgba(47, 111, 94, 0.16);
+}
+
+.cell--selected {
+  background: rgba(169, 121, 63, 0.28);
+  box-shadow: inset 0 0 0 2px var(--brass);
+  z-index: 2;
+}
+
+.cell--hint {
+  animation: hintGlow 1s var(--ease);
+}
+
+@keyframes hintGlow {
+  0%   { background: rgba(169, 121, 63, 0.55); }
+  100% { background: rgba(169, 121, 63, 0.12); }
+}
+
+/* Pencil-mark notes grid inside an empty cell */
+.cell-notes {
+  position: absolute;
+  inset: 2px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  pointer-events: none;
+}
+
+.cell-notes span {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.5rem;
+  color: var(--ink-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Result overlay ("SOLVED" rubber-stamp)                                 */
+/* ---------------------------------------------------------------------- */
+
+.result-overlay {
+  position: absolute;
+  inset: 14px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(242, 233, 211, 0.55);
+  backdrop-filter: blur(3px);
+  border-radius: var(--radius-md);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
+}
+
+.result-overlay.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.result-stamp {
+  border: 6px double var(--rust);
+  border-radius: 10px;
+  padding: 14px 34px;
+  transform: rotate(-8deg) scale(0.6);
+  opacity: 0;
+  transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+}
+
+.result-overlay.is-visible .result-stamp {
+  transform: rotate(-8deg) scale(1);
+  opacity: 0.88;
+  animation: stampThud 0.4s var(--ease);
+}
+
+@keyframes stampThud {
+  0%   { transform: rotate(-8deg) scale(1.6); opacity: 0; }
+  60%  { transform: rotate(-8deg) scale(0.92); opacity: 0.9; }
+  100% { transform: rotate(-8deg) scale(1); opacity: 0.88; }
+}
+
+.result-stamp__text {
+  font-family: 'Special Elite', monospace;
+  font-size: 1.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Number pad                                                             */
+/* ---------------------------------------------------------------------- */
+
+.number-pad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  padding: 12px;
+}
+
+.pad-btn {
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 252, 242, 0.7);
+  color: var(--ink);
+  font-family: 'Special Elite', monospace;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.pad-btn:hover {
+  background: var(--brass-soft);
+  transform: translateY(-2px);
+}
+
+.pad-btn:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.pad-btn--erase {
+  color: var(--rust);
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Action buttons                                                         */
+/* ---------------------------------------------------------------------- */
+
+.action-row {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--paper-line);
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+  background: rgba(255, 252, 242, 0.6);
+  color: var(--ink);
+}
+
+.action-btn__icon {
+  font-size: 0.95rem;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+}
+
+.action-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.action-btn--primary {
+  color: var(--paper);
+  background: linear-gradient(135deg, var(--emerald), #234f43);
+  box-shadow: 0 6px 18px var(--emerald-soft);
+}
+
+.action-btn--hint {
+  color: var(--brass-deep);
+  border-color: var(--brass-soft);
+}
+
+.action-btn--notes.is-active {
+  color: var(--paper);
+  background: linear-gradient(135deg, var(--brass), var(--brass-deep));
+  box-shadow: 0 6px 18px var(--brass-soft);
+}
+
+.action-btn--danger {
+  color: var(--rust);
+  border-color: var(--rust-soft);
+}
+
+.action-btn--danger:hover {
+  background: var(--rust-soft);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Footer                                                                 */
+/* ---------------------------------------------------------------------- */
+
+.app-footer {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+  padding-top: 2px;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Responsive tweaks                                                     */
+/* ---------------------------------------------------------------------- */
+
+@media (max-width: 380px) {
+  .app-shell {
+    padding: 26px 12px 40px;
+    gap: 12px;
+  }
+
+  .action-row {
+    flex-wrap: wrap;
+  }
+
+  .action-btn {
+    flex: 1 1 45%;
+  }
+}
+
+@media (min-width: 540px) {
+  .app-shell {
+    max-width: 500px;
+  }
+}
+
+/* Keyboard accessibility */
+.seg-btn:focus-visible,
+.action-btn:focus-visible,
+.pad-btn:focus-visible,
+.cell:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}

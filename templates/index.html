@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Sudoku &mdash; CSP Backtracking Solver</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Special+Elite&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Decorative paper-grain + deckle-edge backdrop -->
+<div class="paper-backdrop" aria-hidden="true"></div>
+
+<main class="app-shell">
+
+  <!-- ============ HEADER ============ -->
+  <header class="app-header">
+    <p class="app-kicker">A Constraint Satisfaction Puzzle</p>
+    <h1 class="app-title">Sudoku<span class="app-title__mark">.</span></h1>
+    <p class="app-subtitle">Backtracking Search &middot; MRV Heuristic &middot; Unique Solutions Only</p>
+  </header>
+
+  <!-- ============ CONTROL PANEL ============ -->
+  <section class="panel control-panel">
+    <div class="control-row">
+      <span class="control-label">Difficulty</span>
+      <div class="segmented" id="difficultySegmented" role="group" aria-label="Difficulty">
+        <button type="button" class="seg-btn" data-difficulty="easy">Easy</button>
+        <button type="button" class="seg-btn is-active" data-difficulty="medium">Medium</button>
+        <button type="button" class="seg-btn" data-difficulty="hard">Hard</button>
+        <button type="button" class="seg-btn" data-difficulty="expert">Expert</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS STRIP ============ -->
+  <section class="stats-strip">
+    <div class="stat-card">
+      <span class="stat-card__label">Time</span>
+      <span class="stat-card__value" id="statTimer">00:00</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Mistakes</span>
+      <span class="stat-card__value" id="statMistakes">0</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Filled</span>
+      <span class="stat-card__value" id="statFilled">0/81</span>
+    </div>
+  </section>
+
+  <!-- ============ BOARD ============ -->
+  <section class="board-stage panel">
+    <div class="board" id="board" role="grid" aria-label="Sudoku board"><!-- 81 cells injected by script.js --></div>
+
+    <div class="result-overlay" id="resultOverlay">
+      <div class="result-stamp" id="resultStamp">
+        <span class="result-stamp__text">Solved</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NUMBER PAD ============ -->
+  <section class="number-pad panel" id="numberPad" aria-label="Number pad">
+    <button type="button" class="pad-btn" data-value="1">1</button>
+    <button type="button" class="pad-btn" data-value="2">2</button>
+    <button type="button" class="pad-btn" data-value="3">3</button>
+    <button type="button" class="pad-btn" data-value="4">4</button>
+    <button type="button" class="pad-btn" data-value="5">5</button>
+    <button type="button" class="pad-btn" data-value="6">6</button>
+    <button type="button" class="pad-btn" data-value="7">7</button>
+    <button type="button" class="pad-btn" data-value="8">8</button>
+    <button type="button" class="pad-btn" data-value="9">9</button>
+    <button type="button" class="pad-btn pad-btn--erase" data-value="0" aria-label="Erase">✦</button>
+  </section>
+
+  <!-- ============ ACTIONS ============ -->
+  <section class="action-row">
+    <button type="button" class="action-btn action-btn--notes" id="notesToggleBtn">
+      <span class="action-btn__icon">✎</span> Notes: Off
+    </button>
+    <button type="button" class="action-btn action-btn--hint" id="hintBtn">
+      <span class="action-btn__icon">✺</span> Hint
+    </button>
+  </section>
+
+  <section class="action-row">
+    <button type="button" class="action-btn action-btn--primary" id="newGameBtn">
+      <span class="action-btn__icon">↻</span> New Game
+    </button>
+    <button type="button" class="action-btn action-btn--ghost" id="resetEntriesBtn">
+      <span class="action-btn__icon">⨯</span> Clear Entries
+    </button>
+    <button type="button" class="action-btn action-btn--danger" id="revealBtn">
+      <span class="action-btn__icon">☾</span> Reveal Solution
+    </button>
+  </section>
+
+  <footer class="app-footer">
+    Flask&nbsp;backend&nbsp;&middot;&nbsp;CSP&nbsp;backtracking&nbsp;solver&nbsp;&middot;&nbsp;Every puzzle has exactly one solution.
+  </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
